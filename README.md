@@ -173,3 +173,8 @@ npm audit
  
 ---
  
+## 6. Screenshots of System
+ 
+### Login Page
+![Login Page] <img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/d767f600-75d4-4c0d-bc5a-76b6b8e77413" />
+> *Secure login form at http://localhost:3000/accounts/login*
