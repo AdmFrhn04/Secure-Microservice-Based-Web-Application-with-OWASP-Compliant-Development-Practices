@@ -1,0 +1,24 @@
+{
+  "name": "securebook",
+  "version": "1.0.0",
+  "description": "Secure Booking Web App - IKB21503",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "uuid": "^11.0.0",
+    "multer": "^2.0.0",
+    "express-rate-limit": "^7.3.1",
+    "ejs": "^3.1.10",
+    "dotenv": "^16.4.5",
+    "winston": "^3.13.0",
+    "csrf-csrf": "^3.0.3",
+    "cookie-parser": "^1.4.6",
+    "@seald-io/nedb": "^4.0.2"
+  }
+}

@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title:'Booking ' + booking.reference }) %>
+<div class="page-header">
+  <h2>Booking <code><%= booking.reference %></code></h2>
+  <span class="badge badge-<%= booking.status %>"><%= booking.status %></span>
+</div>
+<div class="detail-grid">
+  <div class="detail-item"><span>Service</span><strong><%= booking.serviceName %></strong></div>
+  <div class="detail-item"><span>Date</span><strong><%= booking.bookingDate %></strong></div>
+  <div class="detail-item"><span>Time</span><strong><%= booking.bookingTime %></strong></div>
+  <div class="detail-item"><span>Notes</span><p><%= booking.notes || '—' %></p></div>
+  <div class="detail-item"><span>Created</span><strong><%= new Date(booking.createdAt).toLocaleString() %></strong></div>
+</div>
+<% if(user.role === 'admin') { %>
+<div class="card admin-panel">
+  <h4>Admin: Update Status</h4>
+  <form method="POST" action="/bookings/<%= booking._id %>/status">
+    <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+    <select name="status">
+      <% ['pending','confirmed','cancelled','completed'].forEach(s=>{ %>
+      <option value="<%= s %>" <%= booking.status===s?'selected':'' %>><%= s %></option>
+      <% }) %>
+    </select>
+    <button type="submit" class="btn btn-warning">Update Status</button>
+  </form>
+</div>
+<% } %>
+<div class="form-actions">
+  <% if(booking.status==='pending' || user.role==='admin') { %>
+  <a href="/bookings/<%= booking._id %>/edit" class="btn btn-secondary">Edit</a>
+  <% } %>
+  <form method="POST" action="/bookings/<%= booking._id %>/delete" style="display:inline"
+        onsubmit="return confirm('Delete this booking?')">
+    <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+  <a href="/bookings" class="btn btn-link">← Back</a>
+</div>
+<%- include('../partials/footer') %>

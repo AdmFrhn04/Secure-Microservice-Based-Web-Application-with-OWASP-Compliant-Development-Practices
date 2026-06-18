@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title:'Audit Log' }) %>
+<h2>🛡️ Audit Log</h2>
+<form method="GET" class="filter-form">
+  <label>Filter: <select name="action" onchange="this.form.submit()">
+    <option value="">All actions</option>
+    <% actions.forEach(a=>{ %><option value="<%= a %>" <%=actionFilter===a?'selected':''%>><%= a %></option><% }) %>
+  </select></label>
+</form>
+<table class="table">
+  <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>IP</th><th>Details</th></tr></thead>
+  <tbody>
+  <% if(logs.length===0){%><tr><td colspan="5">No entries found.</td></tr><%}%>
+  <% logs.forEach(l=>{ %>
+  <tr>
+    <td><%= new Date(l.timestamp).toLocaleString() %></td>
+    <td><%= l.username||'anonymous' %></td>
+    <td><span class="badge"><%= l.action %></span></td>
+    <td><%= l.ipAddress||'—' %></td>
+    <td><%= l.desc ? l.desc.substring(0,80) : '' %></td>
+  </tr>
+  <% }) %>
+  </tbody>
+</table>
+<div class="pagination">
+  <%if(page>1){%><a href="?page=<%=page-1%>&action=<%=actionFilter%>">← Prev</a><%}%>
+  <span>Page <%= page %> of <%= totalPages %></span>
+  <%if(page<totalPages){%><a href="?page=<%=page+1%>&action=<%=actionFilter%>">Next →</a><%}%>
+</div>
+<%- include('../partials/footer') %>

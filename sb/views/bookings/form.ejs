@@ -1,0 +1,35 @@
+<%- include('../partials/header', { title: action + ' Booking' }) %>
+<h2><%= action %> Booking</h2>
+<form method="POST" action="<%= booking ? '/bookings/'+booking._id+'/edit' : '/bookings/create' %>">
+  <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+  <div class="form-group">
+    <label>Service</label>
+    <select name="serviceId">
+      <option value="">-- Select a service --</option>
+      <% services.forEach(s => { %>
+      <option value="<%= s._id %>" <%= (old.serviceId===s._id)?'selected':'' %>><%= s.name %> — RM<%= s.price %></option>
+      <% }) %>
+    </select>
+    <%if(errors.serviceId){%><span class="field-error"><%=errors.serviceId%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Date</label>
+    <input type="date" name="bookingDate" value="<%= old.bookingDate||'' %>">
+    <%if(errors.bookingDate){%><span class="field-error"><%=errors.bookingDate%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Time</label>
+    <input type="time" name="bookingTime" value="<%= old.bookingTime||'' %>">
+    <%if(errors.bookingTime){%><span class="field-error"><%=errors.bookingTime%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Notes (max 500 chars)</label>
+    <textarea name="notes" rows="3" maxlength="500"><%= old.notes||'' %></textarea>
+    <%if(errors.notes){%><span class="field-error"><%=errors.notes%></span><%}%>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary"><%= action %> Booking</button>
+    <a href="/bookings" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

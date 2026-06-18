@@ -1,0 +1,31 @@
+<%- include('partials/header', { title:'Dashboard' }) %>
+<h1>Welcome, <%= user.firstName || user.username %>!</h1>
+<span class="role-badge role-<%= user.role %>"><%= user.role === 'admin' ? 'Admin' : 'Normal User' %></span>
+<div class="card-grid">
+  <div class="card">
+    <h3>📅 Recent Bookings</h3>
+    <% if(recentBookings.length > 0) { %>
+      <% recentBookings.forEach(b => { %>
+      <p><a href="/bookings/<%= b._id %>"><%= b.serviceName %></a> — <%= b.bookingDate %>
+        <span class="badge badge-<%= b.status %>"><%= b.status %></span></p>
+      <% }) %>
+    <% } else { %>
+      <p>No bookings yet. <a href="/bookings/create">Create one!</a></p>
+    <% } %>
+    <br><a href="/bookings" class="btn btn-primary">All Bookings</a>
+  </div>
+  <div class="card">
+    <h3>👤 Your Account</h3>
+    <p>Username: <strong><%= user.username %></strong></p>
+    <p>Role: <strong><%= user.role %></strong></p>
+    <br><a href="/accounts/profile" class="btn btn-secondary">Edit Profile</a>
+  </div>
+  <% if(user.role === 'admin') { %>
+  <div class="card">
+    <h3>🛡️ Admin Panel</h3>
+    <p>View system activity logs.</p>
+    <br><a href="/auditlog" class="btn btn-warning">View Audit Log</a>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

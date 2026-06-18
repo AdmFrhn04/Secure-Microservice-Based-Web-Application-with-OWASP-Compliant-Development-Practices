@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title:'Bookings' }) %>
+<div class="page-header">
+  <h2><%= user.role === 'admin' ? 'All Bookings' : 'My Bookings' %></h2>
+  <a href="/bookings/create" class="btn btn-primary">+ New Booking</a>
+</div>
+<% if(bookings.length > 0) { %>
+<table class="table">
+  <thead><tr>
+    <th>Reference</th><th>Service</th>
+    <% if(user.role==='admin'){%><th>User</th><%}%>
+    <th>Date</th><th>Time</th><th>Status</th><th>Actions</th>
+  </tr></thead>
+  <tbody>
+  <% bookings.forEach(b => { %>
+  <tr>
+    <td><code><%= b.reference %></code></td>
+    <td><%= b.serviceName %></td>
+    <% if(user.role==='admin'){%><td><%=b.ownerUsername||''%></td><%}%>
+    <td><%= b.bookingDate %></td>
+    <td><%= b.bookingTime %></td>
+    <td><span class="badge badge-<%= b.status %>"><%= b.status %></span></td>
+    <td><a href="/bookings/<%= b._id %>">View</a> | <a href="/bookings/<%= b._id %>/edit">Edit</a></td>
+  </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } else { %>
+<p>No bookings found. <a href="/bookings/create">Create your first booking.</a></p>
+<% } %>
+<%- include('../partials/footer') %>

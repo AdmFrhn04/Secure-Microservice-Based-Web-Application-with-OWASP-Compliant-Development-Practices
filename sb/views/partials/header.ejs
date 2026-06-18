@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' — SecureBook' : 'SecureBook' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% if (locals.user) { %>
+<nav class="navbar">
+  <a class="nav-brand" href="/dashboard">🔒 SecureBook</a>
+  <div class="nav-links">
+    <a href="/bookings">My Bookings</a>
+    <% if (locals.user.role === 'admin') { %><a href="/auditlog">Audit Log</a><% } %>
+    <a href="/accounts/profile">Profile</a>
+    <form method="POST" action="/accounts/logout" style="display:inline">
+      <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+      <button type="submit" class="btn-link">Logout</button>
+    </form>
+  </div>
+</nav>
+<% } %>
+<main class="container">
+<% if (locals.success) { %><div class="alert alert-success"><%= locals.success %></div><% } %>
+<% if (locals.error) { %><div class="alert alert-error"><%= locals.error %></div><% } %>

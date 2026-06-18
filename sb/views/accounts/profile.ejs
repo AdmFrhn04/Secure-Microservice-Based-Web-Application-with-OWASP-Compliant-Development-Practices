@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title:'Profile' }) %>
+<h2>Your Profile</h2>
+<form method="POST" action="/accounts/profile" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+  <div class="form-group"><label>Username</label><input type="text" value="<%= user.username %>" disabled></div>
+  <div class="form-group"><label>Email</label><input type="text" value="<%= user.email %>" disabled></div>
+  <div class="form-group">
+    <label>First Name</label><input type="text" name="firstName" value="<%= user.firstName||'' %>">
+    <%if(errors&&errors.firstName){%><span class="field-error"><%=errors.firstName%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Last Name</label><input type="text" name="lastName" value="<%= user.lastName||'' %>">
+    <%if(errors&&errors.lastName){%><span class="field-error"><%=errors.lastName%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Phone</label><input type="text" name="phone" value="<%= user.phone||'' %>" placeholder="+60123456789">
+    <%if(errors&&errors.phone){%><span class="field-error"><%=errors.phone%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Bio (max 300 chars)</label>
+    <textarea name="bio" rows="3" maxlength="300"><%= user.bio||'' %></textarea>
+    <%if(errors&&errors.bio){%><span class="field-error"><%=errors.bio%></span><%}%>
+  </div>
+  <div class="form-group">
+    <label>Avatar (JPG/PNG, max 2MB)</label>
+    <input type="file" name="avatar" accept="image/jpeg,image/png">
+    <%if(errors&&errors.avatar){%><span class="field-error"><%=errors.avatar%></span><%}%>
+    <%if(user.avatarFilename){%><small>Current: <%=user.avatarFilename%></small><%}%>
+  </div>
+  <button type="submit" class="btn btn-primary">Save Profile</button>
+  <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>
