@@ -176,5 +176,81 @@ npm audit
 ## 6. Screenshots of System
  
 ### Login Page
-![Login Page] <img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/d767f600-75d4-4c0d-bc5a-76b6b8e77413" />
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/d767f600-75d4-4c0d-bc5a-76b6b8e77413" />
 > *Secure login form at http://localhost:3000/accounts/login*
+
+### Admin Dashboard
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/f132310e-c311-40d6-b221-bb6fabb6c6cc" />
+> *Admin dashboard showing Admin badge, Recent Bookings, and Admin Panel*
+ 
+### Normal User Dashboard
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/f2be8713-8dd7-447c-b036-3ec158a1bc32" />
+> *Alice's dashboard — no Audit Log link (RBAC working)*
+ 
+### My Bookings
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/1600014a-32b1-45c2-bfc3-1ba54223e291" />
+> *Booking list showing reference, service, date, status*
+ 
+### Create Booking
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/923cd035-16bc-437b-9ac6-a214a6572302" />
+> *Secure booking form with service dropdown, date, time, notes*
+ 
+### User Profile
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/087fd4c7-7d3a-4b67-8178-b163e8a472d0" />
+> *Profile page with secure avatar upload (magic byte validation)*
+ 
+### Audit Log (Admin Only)
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/06a0dc07-4f67-44cf-a4ad-f3de2bfa161e" />
+> *Audit log showing all security events — admin only access*
+ 
+### 404 Access Denied
+<img width="965" height="543" alt="image" src="https://github.com/user-attachments/assets/4d3c699a-eb13-42a4-ad1f-0eb19ac11246" />
+> *404 error shown when normal user tries to access /auditlog*
+ 
+---
+
+## Repository Structure
+ 
+```
+sb/
+├── app.js                     # Main entry — Helmet, session, CSRF, rate limit
+├── src/
+│   ├── routes.js              # All routes — RBAC, IDOR checks, CRUD
+│   ├── database.js            # NeDB setup — injection-free queries
+│   ├── seed.js                # Demo data seeder
+│   ├── logger.js              # Audit logging (Winston + NeDB)
+│   └── middleware/
+│       ├── auth.js            # requireLogin, requireAdmin, canAccess, brute-force
+│       ├── validation.js      # Input validation rules (whitelist regex)
+│       └── fileUpload.js      # Multer + magic byte check + UUID rename
+├── views/
+│   ├── dashboard.ejs
+│   ├── partials/              # header.ejs, footer.ejs
+│   ├── accounts/              # login.ejs, register.ejs, profile.ejs
+│   ├── bookings/              # list.ejs, form.ejs, detail.ejs
+│   ├── auditlog/              # list.ejs
+│   └── errors/                # 400.ejs, 403.ejs, 404.ejs, 500.ejs
+├── public/css/style.css       # Stylesheet (only public-facing static files)
+├── data/                      # NeDB database files (git-ignored)
+├── uploads/avatars/           # Uploaded files — NOT web-accessible (git-ignored)
+├── logs/                      # Application logs (git-ignored)
+├── .env.example               # Environment variable template
+├── .gitignore                 # Excludes .env, data/, uploads/, logs/, node_modules/
+├── package.json               # Dependencies
+└── README.md                  # This file
+```
+ 
+---
+ 
+## Team Members
+ 
+| Name | Student ID | Role |
+|------|-----------|------|
+| MUHAMMAD ADAM FARHAN BIN ZAINUDDIN | 52215125455 | Group Leader |
+| MOHAMAD IRHAM ZHARFAN BIN SAMSUL BAHARI | 52215125239 | Member |
+| MUHAMMAD ADAM DANIEL BIN BADROLHISHAM | 52215125254 | Member |
+| MUHAMMAD HAZIQ IMRAN BIN ZAIDI | 52215125354 | Member |
+ 
+---
+ 
+*IKB 21503 — Secure Software Development | UniKL MIIT | 2025/October*
